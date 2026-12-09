@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8e5eb">
+  <title>STYLE STUDIO</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">STYLE <span>STUDIO</span></div>
+  <button class="theme-btn" onclick="toggleDark()" aria-label="Toggle dark mode">☾</button>
+</header>
+
+<section class="welcome">
+  <p class="small-title">WELCOME TO YOUR CREATIVE WORLD</p>
+  <h1>Design Your <span>Dream Outfit</span></h1>
+  <p>Create beautiful fashion styles with your imagination.</p>
+</section>
+
+<nav class="navigation">
+  <button class="nav-btn active" onclick="showPage('home',this)">Home</button>
+  <button class="nav-btn" onclick="showPage('design',this)">Design</button>
+  <button class="nav-btn" onclick="showPage('inspiration',this)">Explore</button>
+  <button class="nav-btn" onclick="showPage('wardrobe',this)">Wardrobe</button>
+</nav>
+
+<main id="home" class="page active-page">
+  <div class="section-heading"><h2>Fashion Dashboard</h2><span>✦</span></div>
+  <div class="hero-card">
+    <div><p>YOUR CREATIVE SPACE</p><h2>Every Outfit Tells A Story.</h2><button onclick="showPage('design')">Start Designing →</button></div>
+    <div class="hero-icon">👗</div>
+  </div>
+  <div class="stats">
+    <div class="stat-card"><span>✂️</span><h2 id="designCount">0</h2><p>My Designs</p></div>
+    <div class="stat-card"><span>♡</span><h2 id="favCount">0</h2><p>Favourites</p></div>
+  </div>
+  <div class="section-heading"><h2>Quick Categories</h2></div>
+  <div class="category-grid">
+    <button class="category" onclick="chooseCategory('Western')"><span>👗</span><p>Western</p></button>
+    <button class="category" onclick="chooseCategory('Traditional')"><span>🥻</span><p>Traditional</p></button>
+    <button class="category" onclick="chooseCategory('Party Wear')"><span>✨</span><p>Party Wear</p></button>
+    <button class="category" onclick="chooseCategory('Casual')"><span>👚</span><p>Casual</p></button>
+  </div>
+  <div class="section-heading"><h2>Recent Designs</h2><button class="text-btn" onclick="showPage('wardrobe')">View All →</button></div>
+  <div id="recentDesigns" class="design-grid"></div>
+</main>
+
+<main id="design" class="page">
+  <div class="section-heading"><h2>Design Studio</h2><span>✂️</span></div>
+  <div class="editor-layout">
+    <div class="preview-card">
+      <p class="small-title">LIVE OUTFIT PREVIEW</p>
+      <div class="dress-stage">
+        <div class="dress" id="dressShape">
+          <div class="dress-neck"></div><div class="dress-body"></div>
+          <div class="dress-skirt"></div><div class="dress-waist"></div>
+        </div>
+      </div>
+      <h3 id="previewName">My Dream Dress</h3>
+      <p id="previewDetails">Western • Silk • Plain</p>
+      <div class="preview-actions">
+        <button class="primary-btn" id="saveButton" onclick="saveDesign()">♡ Save Design</button>
+        <button class="secondary-btn" onclick="downloadDesign()">↓ Download</button>
+      </div>
+    </div>
+    <div class="editor-controls">
+      <label for="designName">Design Name</label>
+      <input type="text" id="designName" placeholder="Enter your design name" value="My Dream Dress">
+      <label for="category">Dress Category</label>
+      <select id="category" onchange="updatePreview()">
+        <option>Western</option><option>Traditional</option><option>Party Wear</option>
+        <option>Casual</option><option>Wedding</option>
+      </select>
+      <label for="dressType">Dress Style</label>
+      <select id="dressType" onchange="updatePreview()">
+        <option value="a-line">A-Line Dress</option><option value="gown">Long Gown</option>
+        <option value="frock">Frock</option><option value="skirt">Skirt Style</option>
+      </select>
+      <label>Choose Colour</label>
+      <div class="color-palette">
+        <button aria-label="Pink" style="--c:#e9a0b5" onclick="changeColor('#e9a0b5')"></button>
+        <button aria-label="Peach" style="--c:#e8b89d" onclick="changeColor('#e8b89d')"></button>
+        <button aria-label="Lavender" style="--c:#b79acb" onclick="changeColor('#b79acb')"></button>
+        <button aria-label="Sage" style="--c:#9eb8a0" onclick="changeColor('#9eb8a0')"></button>
+        <button aria-label="Black" style="--c:#222222" onclick="changeColor('#222222')"></button>
+        <button aria-label="Cream" style="--c:#e8d7b5" onclick="changeColor('#e8d7b5')"></button>
+        <button aria-label="Blue" style="--c:#a8bfd9" onclick="changeColor('#a8bfd9')"></button>
+        <button aria-label="Rose" style="--c:#b94d65" onclick="changeColor('#b94d65')"></button>
+      </div>
+      <label for="customColor">Custom Colour</label>
+      <input type="color" id="customColor" value="#e9a0b5" onchange="changeColor(this.value)">
+      <label for="fabric">Fabric Type</label>
+      <select id="fabric" onchange="updatePreview()">
+        <option>Silk</option><option>Cotton</option><option>Satin</option>
+        <option>Denim</option><option>Velvet</option><option>Chiffon</option><option>Lace</option>
+      </select>
+      <label for="pattern">Pattern</label>
+      <select id="pattern" onchange="updatePreview()">
+        <option>Plain</option><option>Floral</option><option>Polka Dots</option><option>Stripes</option>
+      </select>
+      <button class="primary-btn full-btn" onclick="resetDesign()">↻ Reset Design</button>
+    </div>
+  </div>
+</main>
+
+<main id="inspiration" class="page">
+  <div class="section-heading"><h2>Fashion Inspiration</h2><span>✨</span></div>
+  <input type="search" id="searchInput" placeholder="Search fashion styles..." oninput="searchInspiration()">
+  <div class="inspiration-grid" id="inspirationGrid">
+    <article class="inspire-card" data-name="pink gown party wear"><div class="inspire-image">👗</div><h3>Elegant Pink Gown</h3><p>Party Wear</p><button onclick="inspireDesign('Party Wear','gown','#e9a0b5')">Try This Style</button></article>
+    <article class="inspire-card" data-name="traditional saree"><div class="inspire-image">🥻</div><h3>Traditional Look</h3><p>Traditional</p><button onclick="inspireDesign('Traditional','gown','#b94d65')">Try This Style</button></article>
+    <article class="inspire-card" data-name="casual frock"><div class="inspire-image">👚</div><h3>Casual Style</h3><p>Casual</p><button onclick="inspireDesign('Casual','frock','#9eb8a0')">Try This Style</button></article>
+    <article class="inspire-card" data-name="western dress"><div class="inspire-image">👗</div><h3>Western Fashion</h3><p>Western</p><button onclick="inspireDesign('Western','a-line','#b79acb')">Try This Style</button></article>
+    <article class="inspire-card" data-name="wedding gown"><div class="inspire-image">👰</div><h3>Wedding Collection</h3><p>Wedding</p><button onclick="inspireDesign('Wedding','gown','#e8d7b5')">Try This Style</button></article>
+    <article class="inspire-card" data-name="party skirt"><div class="inspire-image">✨</div><h3>Party Skirt</h3><p>Party Wear</p><button onclick="inspireDesign('Party Wear','skirt','#a8bfd9')">Try This Style</button></article>
+  </div>
+</main>
+
+<main id="wardrobe" class="page">
+  <div class="section-heading"><h2>My Wardrobe</h2><span>♡</span></div>
+  <div class="wardrobe-tabs">
+    <button class="active" onclick="filterWardrobe('all',this)">All Designs</button>
+    <button onclick="filterWardrobe('fav',this)">Favourites ♡</button>
+  </div>
+  <div id="wardrobeGrid" class="design-grid"></div>
+</main>
+
+<footer><h2>STYLE STUDIO</h2><p>Designed with creativity & love ♡</p><p>© 2026 STYLE STUDIO</p></footer>
+<script src="script.js"></script>
+</body>
+</html>
